@@ -1,0 +1,40 @@
+# Flowise Chatflow Creation - Default Configuration
+# Copy this file and customize for your environment.
+
+server:
+  # Flowise server URL
+  base_url: "http://localhost:3000"
+
+  # API key for authenticated access (optional)
+  # api_key: "your-api-key-here"
+
+  # Basic auth credentials (optional, used when Flowise has FLOWISE_USERNAME/PASSWORD set)
+  # username: "admin"
+  # password: "password"
+
+  # HTTP request timeout in seconds
+  timeout: 30
+
+# Example chatflow configuration for the create_chatflow script
+chatflow:
+  # Name for the chatflow
+  name: "My Chatflow"
+
+  # Node layout: define the components and their connections
+  # This example creates a simple conversational chain with OpenAI and memory
+  nodes:
+    - name: "chatOpenAI"
+      params:
+        modelName: "gpt-4o-mini"
+        temperature: 0.7
+        maxTokens: 2048
+
+    - name: "bufferMemory"
+      params:
+        sessionId: ""
+
+  # Connections between nodes (source -> target via target's input name)
+  connections:
+    - source: "bufferMemory"
+      target: "chatOpenAI"
+      target_input: "memory"
